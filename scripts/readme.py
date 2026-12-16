@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import urllib.error
 import urllib.request
@@ -11,11 +12,16 @@ RAW = f"https://raw.githubusercontent.com/{PROFILE['login']}/{PROFILE['login']}/
 
 
 def is_public(repo):
+    req = urllib.request.Request(f"https://api.github.com/repos/{PROFILE['login']}/{repo}")
+    if os.environ.get("GITHUB_TOKEN"):
+        req.add_header("Authorization", f"bearer {os.environ['GITHUB_TOKEN']}")
     try:
-        urllib.request.urlopen(f"https://api.github.com/repos/{PROFILE['login']}/{repo}", timeout=10)
-        return True
-    except urllib.error.HTTPError:
-        return False
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return not json.load(r)["private"]
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return False
+        raise
 
 
 def card(p):

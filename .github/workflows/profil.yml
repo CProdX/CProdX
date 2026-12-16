@@ -29,6 +29,8 @@ jobs:
           BLOCKED_WORDS: ${{ secrets.BLOCKED_WORDS }}
 
       - name: Cartes projets du README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/readme.py
           if ! git diff --quiet README.md; then
