@@ -14,7 +14,7 @@
 
 <!-- projets:debut -->
 <p align="center">
-  <a href="https://github.com/CProdX/heretic-kaggle"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/heretic-kaggle.svg" alt="heretic-kaggle : Qwen3.5-9B passé dans Heretic sur Kaggle"/></a> <a href="https://github.com/CProdX/Sorting_Visualizer"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Sorting_Visualizer.svg" alt="Sorting_Visualizer : Visualisation animée des algorithmes de tri"/></a>
+  <a href="https://github.com/CProdX/heretic-kaggle"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/heretic-kaggle.svg" alt="heretic-kaggle : Ablation directionnelle de Qwen3.5-9B"/></a> <a href="https://github.com/CProdX/Sorting_Visualizer"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Sorting_Visualizer.svg" alt="Sorting_Visualizer : Visualisation animée des algorithmes de tri"/></a>
 </p>
 <p align="center">
   <a href="https://github.com/CProdX/Systeme_de_Reservation"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Systeme_de_Reservation.svg" alt="Systeme_de_Reservation : Réservation de salles, équipements et terrains"/></a> <a href="https://github.com/CProdX/Developement-Web-TP-Fil-Rouge"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Developement-Web-TP-Fil-Rouge.svg" alt="Developement-Web-TP-Fil-Rouge : Application de ticketing"/></a>

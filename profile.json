@@ -6,11 +6,11 @@
   "projects": [
     {
       "repo": "heretic-kaggle",
-      "title": "Qwen3.5-9B passé dans Heretic sur Kaggle",
+      "title": "Ablation directionnelle de Qwen3.5-9B",
       "lines": [
-        "Refus : de 100 sur 100 à 2 sur 100.",
-        "GGUF Q4_K_M de 5,6 Go, tient sur une carte de 8 Go.",
-        "Recherche de 80 essais avec Optuna, front de Pareto refus / divergence KL."
+        "Optuna, 80 essais sur GPU gratuits, front de Pareto.",
+        "KL de 0,068 face à l'original, GGUF Q4_K_M de 5,6 Go.",
+        "Refus : de 100 sur 100 à 2 sur 100."
       ],
       "tags": [
         "Python",
