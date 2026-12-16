@@ -6,9 +6,6 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import grid  # noqa: E402
-
 ROOT = Path(__file__).resolve().parent.parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist"
 PROFILE = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
@@ -397,11 +394,6 @@ def badge(text_left, text_right):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     data = collect(fetch())
-    weeks = data["weeks"][-52:]
-    older, recent = weeks[:26], weeks[26:]
-    count = lambda ws: sum(d["contributionCount"] for w in ws for d in w["contributionDays"])
-    (OUT / "grid-1.svg").write_text(grid.render(older, f"{data['total']} contributions sur 12 mois"), encoding="utf-8")
-    (OUT / "grid-2.svg").write_text(grid.render(recent, f"dont {count(recent)} ces 6 derniers mois"), encoding="utf-8")
     (OUT / "terminal.svg").write_text(terminal(data), encoding="utf-8")
     (OUT / "stats.svg").write_text(stats_card(data), encoding="utf-8")
     (OUT / "cards").mkdir(exist_ok=True)

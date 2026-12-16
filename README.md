@@ -34,9 +34,3 @@
   <img src="https://img.shields.io/badge/Power%20Automate-0D1117?style=flat-square&logo=powerautomate&logoColor=0066FF" alt="Power Automate"/>
   <img src="https://img.shields.io/badge/Power%20Apps-0D1117?style=flat-square&logo=powerapps&logoColor=B04FD8" alt="Power Apps"/>
 </p>
-
-## Activité
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/CProdX/CProdX/output/grid-1.svg" alt="Contributions, mois 1 à 6"/> <img src="https://raw.githubusercontent.com/CProdX/CProdX/output/grid-2.svg" alt="Contributions, 6 derniers mois"/>
-</p>
