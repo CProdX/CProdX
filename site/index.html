@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cprodx@github: ~</title>
+<meta name="description" content="Terminal interactif pour explorer les projets de CProdX.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230D1117'/><text x='3' y='12' font-size='10' fill='%237FD1F0' font-family='monospace'>&gt;_</text></svg>">
+<style>
+  :root { --bg: #0D1117; --bar: #161B22; --line: #30363D; --fg: #C9D1D9; --mute: #8B949E;
+          --accent: #7FD1F0; --green: #7EE787; --blue: #79C0FF; --orange: #F0883E; --yellow: #E3B341; --red: #FF7B72; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: radial-gradient(ellipse at 70% 20%, #133A4A 0%, #0F2027 35%, #05080C 100%); }
+  body { display: grid; place-items: center; padding: 24px; font: 15px/1.55 "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace; color: var(--fg); }
+  canvas#net { position: fixed; inset: 0; z-index: 0; opacity: .35; }
+  .win { position: relative; z-index: 1; width: min(980px, 100%); height: min(640px, calc(100vh - 48px)); display: flex; flex-direction: column;
+         background: rgba(13, 17, 23, .94); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(127,209,240,.05); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .bar .title { flex: 1; text-align: center; font-size: 12px; color: var(--mute); margin-right: 52px; }
+  #out { flex: 1; overflow-y: auto; padding: 16px 20px 8px; white-space: pre-wrap; word-break: break-word; }
+  #out::-webkit-scrollbar { width: 8px; } #out::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+  .row { display: flex; gap: .6ch; padding: 0 20px 16px; }
+  #in { flex: 1; background: none; border: 0; outline: 0; color: var(--fg); font: inherit; caret-color: var(--accent); }
+  a { color: var(--blue); text-decoration: none; border-bottom: 1px dotted var(--blue); }
+  a:hover { color: var(--accent); }
+  .p { color: var(--green); } .d { color: var(--blue); } .a { color: var(--accent); } .m { color: var(--mute); }
+  .o { color: var(--orange); } .y { color: var(--yellow); } .r { color: var(--red); } .b { font-weight: 700; }
+  .logo { display: inline-block; line-height: 1.05; }
+  .cmdlink { cursor: pointer; border-bottom: 1px dotted currentColor; }
+  .cmdlink:hover { color: var(--accent); }
+  @media (max-width: 600px) { body { padding: 0; font-size: 13px; } .win { height: 100vh; border-radius: 0; } }
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+<main class="win" aria-label="Terminal">
+  <div class="bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span class="title" id="title">cprodx@github: ~</span></div>
+  <div id="out" role="log" aria-live="polite"></div>
+  <label class="row"><span id="ps"></span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Commande"></label>
+</main>
+<script>
+const LOGIN = "CProdX";
+const out = document.getElementById("out"), input = document.getElementById("in"), ps = document.getElementById("ps");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const state = { cwd: null, data: null, live: {}, history: [], hpos: 0 };
+
+function ago(iso) {
+  if (!iso) return "privé";
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 3600) return `il y a ${Math.max(1, s / 60 | 0)} min`;
+  if (s < 86400) return `il y a ${s / 3600 | 0} h`;
+  if (s < 86400 * 45) return `il y a ${s / 86400 | 0} j`;
+  return `il y a ${s / 2592000 | 0} mois`;
+}
+const pad = (s, n) => String(s).length >= n ? String(s).slice(0, n - 1) + "… " : String(s).padEnd(n);
+const print = (html = "") => { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; };
+const prompt = () => `<span class="p">cprodx@github</span><span class="m">:</span><span class="d">~${state.cwd ? "/projets/" + state.cwd : ""}</span><span class="m">$</span>`;
+const cmd = (c, label = c) => `<span class="cmdlink a" data-cmd="${esc(c)}">${esc(label)}</span>`;
+const projects = () => state.data ? state.data.projects : [];
+const find = name => projects().find(p => p.repo.toLowerCase() === String(name || "").replace(/\/$/, "").toLowerCase());
+
+async function load() {
+  const [data, repos] = await Promise.all([
+    fetch("data.json", { cache: "no-store" }).then(r => r.json()),
+    fetch(`https://api.github.com/users/${LOGIN}/repos?per_page=100&sort=pushed`).then(r => r.ok ? r.json() : []).catch(() => []),
+  ]);
+  for (const r of repos) state.live[r.name] = r;
+  for (const p of data.projects) {
+    const r = state.live[p.repo];
+    if (r) Object.assign(p, { pushed: r.pushed_at, stars: r.stargazers_count, public: true, language: p.lang || r.language || p.language });
+  }
+  state.data = data;
+}
+
+const LOGO = [
+  "  ██████╗██████╗ ██████╗  ██████╗ ██████╗ ██╗  ██╗",
+  " ██╔════╝██╔══██╗██╔══██╗██╔═══██╗██╔══██╗╚██╗██╔╝",
+  " ██║     ██████╔╝██████╔╝██║   ██║██║  ██║ ╚███╔╝ ",
+  " ██║     ██╔═══╝ ██╔══██╗██║   ██║██║  ██║ ██╔██╗ ",
+  " ╚██████╗██║     ██║  ██║╚██████╔╝██████╔╝██╔╝ ██╗",
+  "  ╚═════╝╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝",
+];
+
+const C = {
+  help() {
+    const list = [
+      ["ls", "lister les projets (ou les fichiers du projet courant)"],
+      ["cd <projet>", "entrer dans un projet, cd .. pour remonter"],
+      ["cat README.md", "décrire le projet courant"],
+      ["open [projet]", "ouvrir le dépôt sur GitHub"],
+      ["log", "derniers commits, en direct"],
+      ["stats", "activité des 12 derniers mois"],
+      ["neofetch", "fiche système"],
+      ["train", "entraîner un petit modèle (ou presque)"],
+      ["whoami, date, history, clear", ""],
+    ];
+    print(list.map(([c, d]) => `  ${cmd(c.split(" ")[0] === "cd" ? "cd heretic-kaggle" : c.split(",")[0], pad(c, 32))}<span class="m">${d}</span>`).join("\n"));
+    print(`<span class="m">  Tab complète, ↑ ↓ parcourent l'historique. Les commandes en bleu sont cliquables.</span>`);
+  },
+  whoami() { print(`<span class="a b">${esc(state.data.name)}</span> <span class="m">(${LOGIN})</span>\n<span class="m">${esc(state.data.role)}</span>`); },
+  ls() {
+    if (state.cwd) {
+      print(`<span class="d">src/</span>  README.md  <span class="p">open*</span>`);
+      return;
+    }
+    const ps = [...projects()].sort((a, b) => (b.pushed || "").localeCompare(a.pushed || ""));
+    print(ps.map(p => `${cmd("cd " + p.repo, pad(p.repo + "/", 34))}<span class="m">${pad(p.language || "·", 12)}</span><span class="${p.pushed ? "y" : "m"}">${ago(p.pushed)}</span>${p.stars ? `  <span class="y">★ ${p.stars}</span>` : ""}`).join("\n"));
+  },
+  cd(arg) {
+    if (!arg || arg === "~" || arg === ".." || arg === "/") { state.cwd = null; return; }
+    const p = find(arg);
+    if (!p) return print(`<span class="r">cd: ${esc(arg)}: aucun projet de ce nom</span> <span class="m">(essaie ${cmd("ls")})</span>`);
+    state.cwd = p.repo;
+    print(`<span class="m">${esc(p.title)}. Tape ${cmd("cat README.md")} ou ${cmd("open")}.</span>`);
+  },
+  cat(arg) {
+    const p = find(state.cwd);
+    if (!p || !/^readme(\.md)?$/i.test(arg || "")) return print(`<span class="r">cat: ${esc(arg || "")}: fichier introuvable</span>${p ? "" : ` <span class="m">(entre d'abord dans un projet avec cd)</span>`}`);
+    print(`<span class="a b"># ${esc(p.repo)}</span>\n<span class="b">${esc(p.title)}</span>\n`);
+    print(p.lines.map(l => `  ${esc(l)}`).join("\n"));
+    print(`\n  ${p.tags.map(t => `<span class="o">[${esc(t)}]</span>`).join(" ")}`);
+    print(`<span class="m">  ${p.commits ? p.commits + " commits · " : ""}mis à jour ${ago(p.pushed)}${p.public ? "" : " · dépôt privé"}</span>`);
+  },
+  open(arg) {
+    const p = find(arg || state.cwd);
+    const url = p ? `https://github.com/${LOGIN}/${p.repo}` : `https://github.com/${LOGIN}`;
+    print(`<span class="m">ouverture de</span> <a href="${url}" target="_blank" rel="noopener">${url}</a>`);
+    window.open(url, "_blank", "noopener");
+  },
+  log() {
+    const cs = state.data.commits;
+    if (!cs.length) return print(`<span class="m">aucun commit public récent</span>`);
+    print(cs.map(c => `<span class="o">${pad(c.repo, 26)}</span>${esc(pad(c.msg, 50))}<span class="m">${ago(c.date)}</span>`).join("\n"));
+  },
+  stats() {
+    const d = state.data;
+    const rows = [["contributions (12 mois)", d.total], ["jours actifs", d.active_days], ["série en cours", d.streak + " j"], ["record", d.longest + " j"], ["jour le plus productif", d.best_day || "·"]];
+    print(rows.map(([k, v]) => `  <span class="m">${pad(k, 26)}</span><span class="a b">${esc(v)}</span>`).join("\n"));
+    print(`<span class="m">  données du ${new Date(d.updated).toLocaleString("fr-FR")}</span>`);
+  },
+  neofetch() {
+    const d = state.data;
+    const info = [
+      `<span class="a b">${LOGIN}</span>@<span class="a b">github</span>`, `<span class="m">─────────────────</span>`,
+      `<span class="a">Nom</span>       ${esc(d.name)}`, `<span class="a">Rôle</span>      ${esc(d.role)}`,
+      `<span class="a">Projets</span>   ${d.projects.length}`, `<span class="a">Activité</span>  ${d.total} contributions / 12 mois`,
+      `<span class="a">Shell</span>     cprodx-sh 1.0`, `<span class="a">GPU</span>       RTX 3070 Ti, 8 Go`,
+    ];
+    print(`<span class="a logo">${LOGO.join("\n")}</span>`);
+    print("\n" + info.map(l => "  " + l).join("\n"));
+  },
+  async train() {
+    input.disabled = true;
+    print(`<span class="m">epoch  loss     accuracy</span>`);
+    let loss = 2.3, acc = 0.1;
+    for (let e = 1; e <= 12; e++) {
+      await new Promise(r => setTimeout(r, 180));
+      loss *= 0.68 + Math.random() * 0.08; acc = Math.min(0.99, acc + (1 - acc) * (0.28 + Math.random() * 0.1));
+      const bar = "█".repeat(Math.round(acc * 20)).padEnd(20, "░");
+      print(`<span class="y">${String(e).padStart(5)}</span>  ${loss.toFixed(4)}   <span class="p">${bar}</span> ${(acc * 100).toFixed(1)} %`);
+    }
+    print(`<span class="p">modèle sauvegardé dans</span> /dev/null <span class="m">(c'était une démo)</span>`);
+    input.disabled = false; input.focus();
+  },
+  date() { print(new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "medium" })); },
+  history() { print(state.history.map((h, i) => `<span class="m">${String(i + 1).padStart(4)}</span>  ${esc(h)}`).join("\n")); },
+  clear() { out.innerHTML = ""; },
+  echo(...a) { print(esc(a.join(" "))); },
+  pwd() { print(`/home/cprodx${state.cwd ? "/projets/" + state.cwd : ""}`); },
+  sudo() { print(`<span class="r">cprodx n'est pas dans le fichier sudoers.</span> <span class="m">Cet incident sera signalé.</span>`); },
+  rm() { print(`<span class="r">rm: permission refusée</span> <span class="m">(bien essayé)</span>`); },
+  exit() { print(`<span class="m">il n'y a nulle part où aller. Tape ${cmd("help")}.</span>`); },
+  vim() { print(`<span class="m">tu ne pourras plus jamais sortir. Essaie plutôt ${cmd("cat README.md")}.</span>`); },
+};
+C.ll = C.ls; C.dir = C.ls; C.cls = C.clear; C.git = a => a === "log" ? C.log() : print(`<span class="m">seul ${cmd("git log")} est disponible ici</span>`);
+
+async function run(line) {
+  print(`${prompt()} ${esc(line)}`);
+  const [name, ...args] = line.trim().split(/\s+/);
+  if (!name) return;
+  state.history.push(line); state.hpos = state.history.length;
+  const fn = C[name.toLowerCase()];
+  if (fn) await fn(...args);
+  else if (find(name) && !state.cwd) C.cd(name);
+  else print(`<span class="r">${esc(name)}: commande introuvable</span> <span class="m">(tape ${cmd("help")})</span>`);
+  ps.innerHTML = prompt();
+  document.getElementById("title").textContent = `cprodx@github: ~${state.cwd ? "/projets/" + state.cwd : ""}`;
+}
+
+function complete() {
+  const v = input.value, parts = v.split(/\s+/);
+  const pool = parts.length > 1 ? (parts[0] === "cat" ? ["README.md"] : projects().map(p => p.repo)) : Object.keys(C);
+  const last = parts[parts.length - 1].toLowerCase();
+  const hits = pool.filter(x => x.toLowerCase().startsWith(last));
+  if (hits.length === 1) { parts[parts.length - 1] = hits[0]; input.value = parts.join(" ") + (parts.length > 1 ? "" : " "); }
+  else if (hits.length > 1) print(`${prompt()} ${esc(v)}\n${hits.join("   ")}`);
+}
+
+input.addEventListener("keydown", async e => {
+  if (e.key === "Enter") { const v = input.value; input.value = ""; await run(v); }
+  else if (e.key === "Tab") { e.preventDefault(); complete(); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); state.hpos = Math.max(0, state.hpos - 1); input.value = state.history[state.hpos] || ""; }
+  else if (e.key === "ArrowDown") { e.preventDefault(); state.hpos = Math.min(state.history.length, state.hpos + 1); input.value = state.history[state.hpos] || ""; }
+  else if (e.key === "l" && e.ctrlKey) { e.preventDefault(); C.clear(); }
+});
+out.addEventListener("click", e => { const t = e.target.closest("[data-cmd]"); if (t) run(t.dataset.cmd); });
+document.addEventListener("click", e => { if (!e.target.closest("a, [data-cmd]") && !getSelection().toString()) input.focus(); });
+
+function network() {
+  const cv = document.getElementById("net"), ctx = cv.getContext("2d");
+  let W, H, nodes;
+  const resize = () => {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    nodes = Array.from({ length: Math.round(W * H / 26000) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 }));
+  };
+  resize(); addEventListener("resize", resize);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  (function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const n of nodes) { n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1; }
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) { ctx.strokeStyle = `rgba(127,209,240,${(1 - d / 130) * .5})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    }
+    ctx.fillStyle = "#7FD1F0";
+    for (const n of nodes) { ctx.beginPath(); ctx.arc(n.x, n.y, 1.8, 0, 7); ctx.fill(); }
+    requestAnimationFrame(tick);
+  })();
+}
+
+(async () => {
+  network();
+  ps.innerHTML = prompt();
+  print(`<span class="m">connexion à github.com/${LOGIN}…</span>`);
+  try { await load(); } catch { print(`<span class="r">impossible de charger les données</span>`); return; }
+  print(`<span class="a logo">${LOGO.join("\n")}</span>`);
+  print(`\n<span class="b">${esc(state.data.name)}</span> <span class="m">· ${esc(state.data.role)}</span>`);
+  print(`<span class="m">Tape</span> ${cmd("help")} <span class="m">pour la liste des commandes, ou commence par</span> ${cmd("ls")}<span class="m">.</span>\n`);
+  input.focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "login": "CProdX",
+  "name": "Kouakou Collou Christian Didier",
+  "role": "machine learning, IA locale et web",
+  "site": "https://cprodx.github.io/CProdX/",
+  "projects": [
+    {
+      "repo": "heretic-kaggle",
+      "title": "Qwen3.5-9B passé dans Heretic sur les GPU gratuits de Kaggle",
+      "lines": [
+        "Recherche de 80 essais avec Optuna, front de Pareto refus / divergence KL.",
+        "Refus : 100 sur 100 au départ, 2 sur 100 après traitement.",
+        "Quantifié en GGUF Q4_K_M : 5,6 Go, tient sur une carte de 8 Go."
+      ],
+      "tags": [
+        "Python",
+        "Optuna",
+        "Hugging Face",
+        "GGUF"
+      ],
+      "lang": "Python"
+    },
+    {
+      "repo": "Sorting_Visualizer",
+      "title": "Visualisation animée des algorithmes de tri",
+      "lines": [
+        "Bulles, sélection, insertion, QuickSort et MergeSort en SDL2.",
+        "Six distributions d'entrée : aléatoire, triée, inversée, pyramide..."
+      ],
+      "tags": [
+        "C",
+        "SDL2",
+        "CMake"
+      ],
+      "lang": "C"
+    },
+    {
+      "repo": "Systeme_de_Reservation",
+      "title": "Réservation de salles, équipements et terrains",
+      "lines": [
+        "Disponibilités, annulations et tarification par type de ressource.",
+        "Factories, stratégies et repository en mémoire."
+      ],
+      "tags": [
+        "Java"
+      ]
+    },
+    {
+      "repo": "Developement-Web-TP-Fil-Rouge",
+      "title": "Application de ticketing",
+      "lines": [
+        "Intégration HTML5 et CSS3, mise en page Flexbox.",
+        "Responsive design, workflow Git."
+      ],
+      "tags": [
+        "PHP",
+        "HTML5",
+        "CSS3"
+      ]
+    }
+  ]
+}
