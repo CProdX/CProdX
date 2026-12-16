@@ -14,7 +14,7 @@ def level(count, top):
 
 def render(weeks, title):
     top = max((d["contributionCount"] for w in weeks for d in w["contributionDays"]), default=0)
-    width = max(LEFT + len(weeks) * (CELL + GAP) + 10, 416)
+    width = max(LEFT + len(weeks) * (CELL + GAP) + 10, 408)
     height = TOP + 7 * (CELL + GAP) + 26
     cells, labels, last_month = [], [], None
 

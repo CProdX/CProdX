@@ -151,7 +151,7 @@ COL = {"p": "#7EE787", "d": "#79C0FF", "t": "#C9D1D9", "m": "#8B949E", "a": "#7F
 
 
 class Terminal:
-    def __init__(self, width=416, font=13, rows=13):
+    def __init__(self, width=408, font=13, rows=13):
         self.scenes, self.css, self.t = [], [], 0.0
         self.n = 0
         self.w, self.fs, self.cw, self.rows = width, font, font * 0.6, rows
@@ -276,7 +276,7 @@ def terminal(data):
 
 
 def stats_card(data):
-    w, h = 416, 346
+    w, h = 408, 346
     items = [("contributions", data["total"]), ("commits", data["commit_total"]),
              ("jours actifs", data["active_days"]), ("série en cours", f"{data['streak']} j"),
              ("record", f"{data['longest']} j"), ("jour favori", data["best_day"] or "·")]
@@ -292,7 +292,7 @@ def stats_card(data):
         seg = bw * l["pct"] / 100
         bar.append(f'<rect x="{bx + x:.1f}" y="{by}" width="{seg:.1f}" height="10" fill="{l["color"]}"/>')
         x += seg
-        lx, ly = bx + (i % 2) * 190, by + 40 + (i // 2) * 24
+        lx, ly = bx + (i % 2) * 186, by + 40 + (i // 2) * 24
         legend.append(f'<g class="up" style="animation-delay:{0.3 + 0.08 * i:.2f}s">'
                       f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{l["color"]}"/>'
                       f'<text class="lg" x="{lx + 16}" y="{ly}">{escape(l["name"])}</text>'
@@ -330,7 +330,7 @@ LANG_COLORS = {"Python": "#3572A5", "C": "#555555", "Java": "#B07219", "PHP": "#
 
 
 def project_card(p, delay):
-    w, h = 416, 196
+    w, h = 408, 196
     tags, x = [], 24
     for t in p["tags"]:
         tw = 14 + len(t) * 6.6
