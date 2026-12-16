@@ -129,7 +129,6 @@ def collect(user):
     return {
         "name": PROFILE["name"],
         "role": PROFILE["role"],
-        "updated": NOW.isoformat(timespec="minutes"),
         "total": cal["totalContributions"],
         "commit_total": user["contributionsCollection"]["totalCommitContributions"],
         "langs": langs,
@@ -269,7 +268,7 @@ def terminal(data):
         ("out", [[("p", "terminal interactif prêt")], [("d", PROFILE["site"].replace("https://", ""))],
                  [("m", "clique sur la fenêtre pour y entrer")]]),
     ], hold=4.5)
-    return term.render(f"cprodx@github  ·  maj {NOW.strftime('%d/%m %H:%M')} UTC")
+    return term.render("cprodx@github: ~")
 
 
 def stats_card(data):
@@ -341,7 +340,7 @@ def project_card(p, delay):
     if p["public"] and p["pushed"]:
         foot = (f'<circle cx="30" cy="172" r="5" fill="{LANG_COLORS.get(lang, "#7FD1F0")}"/>'
                 f'<text class="ft" x="41" y="176">{escape(lang)}</text>'
-                f'<text class="ft" x="{w - 24}" y="176" text-anchor="end">{p["commits"]} commits · maj {ago(p["pushed"])}</text>')
+                f'<text class="ft" x="{w - 24}" y="176" text-anchor="end">{p["commits"]} commits</text>')
     else:
         foot = (f'<circle cx="30" cy="172" r="5" fill="{LANG_COLORS.get(lang, "#7FD1F0")}"/>'
                 f'<text class="ft" x="41" y="176">{escape(lang)}</text>'
@@ -382,15 +381,6 @@ def project_card(p, delay):
 '''
 
 
-def badge(text_left, text_right):
-    cw = 6.0
-    lw, rw = 12 + len(text_left) * cw, 12 + len(text_right) * cw
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + rw:.0f}" height="20">'
-            f'<rect width="{lw:.0f}" height="20" fill="#0D1117"/><rect x="{lw:.0f}" width="{rw:.0f}" height="20" fill="#1B6A80"/>'
-            f'<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" fill="#E6EDF3">'
-            f'<text x="6" y="14">{escape(text_left)}</text><text x="{lw + 6:.0f}" y="14">{escape(text_right)}</text></g></svg>')
-
-
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     data = collect(fetch())
@@ -399,11 +389,6 @@ if __name__ == "__main__":
     (OUT / "cards").mkdir(exist_ok=True)
     for i, p in enumerate(q for q in data["projects"] if q.get("card", True)):
         (OUT / "cards" / f"{p['repo']}.svg").write_text(project_card(p, 0.12 * i), encoding="utf-8")
-    (OUT / "badges").mkdir(exist_ok=True)
-    for p in data["projects"]:
-        if p["pushed"]:
-            right = f"{ago(p['pushed'])} · {p['commits']} commits"
-            (OUT / "badges" / f"{p['repo']}.svg").write_text(badge("mis à jour", right), encoding="utf-8")
     public = {k: v for k, v in data.items() if k != "weeks"}
     (OUT / "data.json").write_text(json.dumps(public, ensure_ascii=False, indent=1), encoding="utf-8")
     print(OUT, data["total"], len(data["commits"]))

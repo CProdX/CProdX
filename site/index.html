@@ -120,7 +120,7 @@ const C = {
     print(`<span class="a b"># ${esc(p.repo)}</span>\n<span class="b">${esc(p.title)}</span>\n`);
     print(p.lines.map(l => `  ${esc(l)}`).join("\n"));
     print(`\n  ${p.tags.map(t => `<span class="o">[${esc(t)}]</span>`).join(" ")}`);
-    print(`<span class="m">  ${p.public ? `${p.commits ? p.commits + " commits · " : ""}mis à jour ${ago(p.pushed)}` : "dépôt privé, le code n'est pas en ligne"}</span>`);
+    print(`<span class="m">  ${p.public ? `${p.commits} commits` : "dépôt privé, le code n'est pas en ligne"}</span>`);
   },
   open(arg) {
     const p = find(arg || state.cwd);
@@ -138,7 +138,6 @@ const C = {
     const d = state.data;
     const rows = [["contributions (12 mois)", d.total], ["jours actifs", d.active_days], ["série en cours", d.streak + " j"], ["record", d.longest + " j"], ["jour le plus productif", d.best_day || "·"]];
     print(rows.map(([k, v]) => `  <span class="m">${pad(k, 26)}</span><span class="a b">${esc(v)}</span>`).join("\n"));
-    print(`<span class="m">  données du ${new Date(d.updated).toLocaleString("fr-FR")}</span>`);
   },
   neofetch() {
     const d = state.data;

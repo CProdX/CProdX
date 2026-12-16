@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://cprodx.github.io/CProdX/"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/terminal.svg" alt="Terminal animé : projets, derniers commits, mis à jour toutes les heures"/></a> <img src="https://raw.githubusercontent.com/CProdX/CProdX/output/stats.svg" alt="Contributions, commits, séries et langages des 12 derniers mois"/>
+  <a href="https://cprodx.github.io/CProdX/"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/terminal.svg" alt="Terminal animé : projets et derniers commits"/></a> <img src="https://raw.githubusercontent.com/CProdX/CProdX/output/stats.svg" alt="Contributions, commits, séries et langages des 12 derniers mois"/>
   <br/><sub>Clique sur le terminal pour l'ouvrir en vrai : <code>ls</code>, <code>cd</code>, <code>cat README.md</code>, <code>train</code>...</sub>
 </p>
 
