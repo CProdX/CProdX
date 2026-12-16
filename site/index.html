@@ -237,6 +237,8 @@ function network() {
   print(`<span class="a logo">${LOGO.join("\n")}</span>`);
   print(`\n<span class="b">${esc(state.data.name)}</span> <span class="m">· ${esc(state.data.role)}</span>`);
   print(`<span class="m">Tape</span> ${cmd("help")} <span class="m">pour la liste des commandes, ou commence par</span> ${cmd("ls")}<span class="m">.</span>\n`);
+  const target = find(decodeURIComponent(location.hash.slice(1)));
+  if (target) { await run(`cd ${target.repo}`); await run("cat README.md"); }
   input.focus();
 })();
 </script>

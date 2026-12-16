@@ -14,10 +14,13 @@
 
 <!-- projets:debut -->
 <p align="center">
-  <a href="https://github.com/CProdX/heretic-kaggle"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/heretic-kaggle.svg" alt="heretic-kaggle : Ablation directionnelle de Qwen3.5-9B"/></a> <a href="https://github.com/CProdX/Sorting_Visualizer"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Sorting_Visualizer.svg" alt="Sorting_Visualizer : Visualisation animée des algorithmes de tri"/></a>
+  <a href="https://cprodx.github.io/CProdX/#heretic-kaggle"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/heretic-kaggle.svg" alt="heretic-kaggle : Ablation directionnelle de Qwen3.5-9B"/></a> <a href="https://cprodx.github.io/CProdX/#insight-flow-pro"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/insight-flow-pro.svg" alt="insight-flow-pro : Prédire la direction de LVMH à 5 jours"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/CProdX/Systeme_de_Reservation"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Systeme_de_Reservation.svg" alt="Systeme_de_Reservation : Réservation de salles, équipements et terrains"/></a> <a href="https://github.com/CProdX/Developement-Web-TP-Fil-Rouge"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Developement-Web-TP-Fil-Rouge.svg" alt="Developement-Web-TP-Fil-Rouge : Application de ticketing"/></a>
+  <a href="https://cprodx.github.io/CProdX/#prodox"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/prodox.svg" alt="prodox : Boîte à outils PDF 100 % locale"/></a> <a href="https://cprodx.github.io/CProdX/#budget-perso"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/budget-perso.svg" alt="budget-perso : Budget 50/30/20 en PWA pour iPhone"/></a>
+</p>
+<p align="center">
+  <a href="https://github.com/CProdX/Developement-Web-TP-Fil-Rouge"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Developement-Web-TP-Fil-Rouge.svg" alt="Developement-Web-TP-Fil-Rouge : Application de ticketing"/></a> <a href="https://github.com/CProdX/Sorting_Visualizer"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Sorting_Visualizer.svg" alt="Sorting_Visualizer : Visualisation animée des algorithmes de tri"/></a>
 </p>
 <!-- projets:fin -->
 

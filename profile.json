@@ -21,6 +21,64 @@
       "lang": "Python"
     },
     {
+      "repo": "insight-flow-pro",
+      "title": "Prédire la direction de LVMH à 5 jours",
+      "lines": [
+        "Logistique, random forest, gradient boosting.",
+        "Découpage chronologique, backtest vs règle naïve."
+      ],
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "pandas",
+        "Jupyter"
+      ],
+      "lang": "Python"
+    },
+    {
+      "repo": "prodox",
+      "title": "Boîte à outils PDF 100 % locale",
+      "lines": [
+        "35 outils PDF, image et Markdown, rien n'est envoyé.",
+        "OCR Tesseract hors ligne, version web et appli Windows."
+      ],
+      "tags": [
+        "JavaScript",
+        "Rust",
+        "Tesseract"
+      ],
+      "lang": "JavaScript"
+    },
+    {
+      "repo": "budget-perso",
+      "title": "Budget 50/30/20 en PWA pour iPhone",
+      "lines": [
+        "Import CSV des banques, catégories apprises à l'usage.",
+        "Plan d'épargne : fonds d'urgence puis objectifs datés."
+      ],
+      "tags": [
+        "React",
+        "TypeScript",
+        "PWA"
+      ],
+      "lang": "TypeScript"
+    },
+    {
+      "repo": "Developement-Web-TP-Fil-Rouge",
+      "title": "Application de ticketing",
+      "lines": [
+        "Laravel, CRUD des tickets et API REST.",
+        "Intégration HTML5 et CSS3 responsive, workflow Git."
+      ],
+      "tags": [
+        "PHP",
+        "Laravel",
+        "HTML5",
+        "CSS3"
+      ],
+      "lang": "PHP"
+    },
+    {
       "repo": "Sorting_Visualizer",
       "title": "Visualisation animée des algorithmes de tri",
       "lines": [
@@ -43,20 +101,9 @@
       ],
       "tags": [
         "Java"
-      ]
-    },
-    {
-      "repo": "Developement-Web-TP-Fil-Rouge",
-      "title": "Application de ticketing",
-      "lines": [
-        "Intégration HTML5 et CSS3, mise en page Flexbox.",
-        "Responsive design, workflow Git."
       ],
-      "tags": [
-        "PHP",
-        "HTML5",
-        "CSS3"
-      ]
+      "card": false,
+      "lang": "Java"
     }
   ]
 }

@@ -1,5 +1,7 @@
 import json
 import re
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -8,14 +10,23 @@ README = ROOT / "README.md"
 RAW = f"https://raw.githubusercontent.com/{PROFILE['login']}/{PROFILE['login']}/output/cards"
 
 
+def is_public(repo):
+    try:
+        urllib.request.urlopen(f"https://api.github.com/repos/{PROFILE['login']}/{repo}", timeout=10)
+        return True
+    except urllib.error.HTTPError:
+        return False
+
+
 def card(p):
-    url = f"https://github.com/{PROFILE['login']}/{p['repo']}"
+    url = (f"https://github.com/{PROFILE['login']}/{p['repo']}" if is_public(p["repo"])
+           else f"{PROFILE['site']}#{p['repo']}")
     alt = f"{p['repo']} : {p['title']}"
     return f'<a href="{url}"><img src="{RAW}/{p["repo"]}.svg" alt="{alt}"/></a>'
 
 
 def projects():
-    ps = PROFILE["projects"]
+    ps = [p for p in PROFILE["projects"] if p.get("card", True)]
     rows = [" ".join(card(p) for p in ps[i:i + 2]) for i in range(0, len(ps), 2)]
     return "\n".join(f'<p align="center">\n  {row}\n</p>' for row in rows)
 

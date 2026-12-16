@@ -324,9 +324,12 @@ def stats_card(data):
 TAG_COLORS = {
     "Python": "#3776AB", "Optuna": "#2F6EBA", "Hugging Face": "#C9A400", "GGUF": "#484F58",
     "PHP": "#777BB4", "HTML5": "#E34F26", "CSS3": "#1572B6", "C": "#5C6B7A", "SDL2": "#1A5A8A",
-    "CMake": "#064F8C", "Java": "#ED8B00",
+    "CMake": "#064F8C", "Java": "#ED8B00", "scikit-learn": "#F7931E", "pandas": "#6A5ACD",
+    "Jupyter": "#F37626", "JavaScript": "#D4B830", "Rust": "#CE422B", "Tesseract": "#3D7EBB",
+    "React": "#61DAFB", "TypeScript": "#3178C6", "PWA": "#7A3FE0", "Laravel": "#FF2D20",
 }
-LANG_COLORS = {"Python": "#3572A5", "C": "#555555", "Java": "#B07219", "PHP": "#4F5D95"}
+LANG_COLORS = {"Python": "#3572A5", "C": "#555555", "Java": "#B07219", "PHP": "#4F5D95",
+               "JavaScript": "#F1E05A", "TypeScript": "#3178C6"}
 
 
 def project_card(p, delay):
@@ -345,7 +348,7 @@ def project_card(p, delay):
     else:
         foot = (f'<circle cx="30" cy="172" r="5" fill="{LANG_COLORS.get(lang, "#7FD1F0")}"/>'
                 f'<text class="ft" x="41" y="176">{escape(lang)}</text>'
-                f'<text class="ft" x="{w - 24}" y="176" text-anchor="end">dépôt privé</text>')
+                f'<text class="ft" x="{w - 24}" y="176" text-anchor="end">dépôt privé · à explorer dans le terminal</text>')
     lines = "".join(f'<text class="ln" x="24" y="{88 + i * 18}">{escape(l)}</text>' for i, l in enumerate(p["lines"][:2]))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <defs>
@@ -402,7 +405,7 @@ if __name__ == "__main__":
     (OUT / "terminal.svg").write_text(terminal(data), encoding="utf-8")
     (OUT / "stats.svg").write_text(stats_card(data), encoding="utf-8")
     (OUT / "cards").mkdir(exist_ok=True)
-    for i, p in enumerate(data["projects"]):
+    for i, p in enumerate(q for q in data["projects"] if q.get("card", True)):
         (OUT / "cards" / f"{p['repo']}.svg").write_text(project_card(p, 0.12 * i), encoding="utf-8")
     (OUT / "badges").mkdir(exist_ok=True)
     for p in data["projects"]:
