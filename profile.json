@@ -36,6 +36,20 @@
       "lang": "Python"
     },
     {
+      "repo": "Sorting_Visualizer",
+      "title": "Visualisation animée des algorithmes de tri",
+      "lines": [
+        "Bulles, sélection, insertion, QuickSort, MergeSort.",
+        "Rendu SDL2, six distributions d'entrée."
+      ],
+      "tags": [
+        "C",
+        "SDL2",
+        "CMake"
+      ],
+      "lang": "C"
+    },
+    {
       "repo": "prodox",
       "title": "Boîte à outils PDF 100 % locale",
       "lines": [
@@ -47,7 +61,8 @@
         "Rust",
         "Tesseract"
       ],
-      "lang": "JavaScript"
+      "lang": "JavaScript",
+      "card": false
     },
     {
       "repo": "budget-perso",
@@ -61,7 +76,8 @@
         "TypeScript",
         "PWA"
       ],
-      "lang": "TypeScript"
+      "lang": "TypeScript",
+      "card": false
     },
     {
       "repo": "Developement-Web-TP-Fil-Rouge",
@@ -76,21 +92,8 @@
         "HTML5",
         "CSS3"
       ],
-      "lang": "PHP"
-    },
-    {
-      "repo": "Sorting_Visualizer",
-      "title": "Visualisation animée des algorithmes de tri",
-      "lines": [
-        "Bulles, sélection, insertion, QuickSort, MergeSort.",
-        "Rendu SDL2, six distributions d'entrée."
-      ],
-      "tags": [
-        "C",
-        "SDL2",
-        "CMake"
-      ],
-      "lang": "C"
+      "lang": "PHP",
+      "card": false
     },
     {
       "repo": "Systeme_de_Reservation",
