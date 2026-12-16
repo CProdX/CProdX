@@ -32,6 +32,8 @@ jobs:
         with:
           target_branch: output
           build_dir: dist
+          author: CProdX <CProdX@users.noreply.github.com>
+          committer: CProdX <CProdX@users.noreply.github.com>
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
