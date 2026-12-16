@@ -61,8 +61,7 @@
         "Rust",
         "Tesseract"
       ],
-      "lang": "JavaScript",
-      "card": false
+      "lang": "JavaScript"
     },
     {
       "repo": "budget-perso",
