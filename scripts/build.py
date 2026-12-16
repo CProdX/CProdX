@@ -146,15 +146,15 @@ def collect(user):
     }
 
 
-W, CW, LH, FS = 880, 8.4, 22, 14
-X0, Y0 = 24, 66
+LH, X0, Y0 = 22, 24, 66
 COL = {"p": "#7EE787", "d": "#79C0FF", "t": "#C9D1D9", "m": "#8B949E", "a": "#7FD1F0", "o": "#F0883E", "y": "#E3B341"}
 
 
 class Terminal:
-    def __init__(self):
+    def __init__(self, width=416, font=13, rows=13):
         self.scenes, self.css, self.t = [], [], 0.0
         self.n = 0
+        self.w, self.fs, self.cw, self.rows = width, font, font * 0.6, rows
 
     def scene(self, steps, hold=3.2):
         start = self.t
@@ -186,7 +186,7 @@ class Terminal:
         return f"__VIS__{s:.3f}__{e:.3f}__"
 
     def render(self, title):
-        T = self.t
+        T, W, CW, FS = self.t, self.w, self.cw, self.fs
         pct = lambda x: f"{100 * x / T:.3f}%"
         out = []
         for start, end, items in self.scenes:
@@ -214,7 +214,7 @@ class Terminal:
                     f'<rect class="{cur}" x="{cx}" y="{y - 14}" width="{CW:.1f}" height="18" fill="{COL["a"]}"/></g></g>')
         css = "\n".join(self.css).replace("{T}", f"{T:.2f}")
         css = self._expand(css, T)
-        height = Y0 + 11 * LH
+        height = Y0 + self.rows * LH - 6
         return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}">
 <style>
   text {{ font: {FS}px "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace; fill: {COL["t"]}; white-space: pre; }}
@@ -250,62 +250,55 @@ class Terminal:
 
 def terminal(data):
     term = Terminal()
+    ls_rows = [[("d", f"{cut(p['repo'], 25) + '/':<27}"),
+                ("y" if p["pushed"] else "m", ago(p["pushed"]) if p["pushed"] else "privé")]
+               for p in sorted(data["projects"], key=lambda p: p["pushed"] or "", reverse=True)]
     term.scene([
         ("cmd", "whoami"),
-        ("out", [[("a", PROFILE["name"]), ("m", f"  ({PROFILE['login']})")],
-                 [("m", PROFILE["role"])]]),
+        ("out", [[("a", PROFILE["name"])], [("m", PROFILE["role"])]]),
         ("cmd", "ls -t ~/projets"),
-        ("out", [[("d", f"{p['repo'] + '/':<32}"),
-                  ("m", f"{(p['language'] or '·'):<12}"),
-                  ("y" if p["pushed"] else "m", ago(p["pushed"]) if p["pushed"] else "privé")]
-                 for p in sorted(data["projects"], key=lambda p: p["pushed"] or "", reverse=True)]),
+        ("out", ls_rows),
     ])
     term.scene([
-        ("cmd", "git log --all --oneline -6"),
-        ("out", [[("o", f"{cut(c['repo'], 22):<24}"), ("t", f"{cut(c['msg'], 44):<46}"), ("m", ago(c["date"]))]
-                 for c in data["commits"][:6]] or [[("m", "aucun commit public récent")]]),
+        ("cmd", "git log --oneline -8"),
+        ("out", [[("o", f"{cut(c['repo'], 10):<12}"), ("t", f"{cut(c['msg'], 20):<22}"), ("m", ago(c["date"]))]
+                 for c in data["commits"][:8]] or [[("m", "aucun commit public récent")]]),
     ])
     term.scene([
-        ("cmd", "cat stats.txt"),
-        ("out", [
-            [("m", "contributions (12 mois)  "), ("a", str(data["total"]))],
-            [("m", "jours actifs             "), ("a", str(data["active_days"]))],
-            [("m", "série en cours           "), ("a", f"{data['streak']} j")],
-            [("m", "record                   "), ("a", f"{data['longest']} j")],
-            [("m", "jour le plus productif   "), ("a", data["best_day"] or "·")],
-        ]),
+        ("cmd", "./train --demo"),
+        ("out", [[("y", f"epoch {e:>2}  "), ("t", f"loss {l:.3f}  "), ("p", "█" * k + "░" * (12 - k))]
+                 for e, l, k in ((1, 2.214, 2), (2, 1.187, 5), (4, 0.512, 8), (8, 0.143, 11), (12, 0.041, 12))]),
         ("cmd", "./explorer"),
-        ("out", [[("p", "terminal interactif prêt : "), ("d", PROFILE["site"].replace("https://", ""))],
-                 [("m", "clique sur cette fenêtre pour y entrer")]]),
+        ("out", [[("p", "terminal interactif prêt")], [("d", PROFILE["site"].replace("https://", ""))],
+                 [("m", "clique sur la fenêtre pour y entrer")]]),
     ], hold=4.5)
-    stamp = NOW.strftime("%d/%m/%Y %H:%M UTC")
-    return term.render(f"cprodx@github: ~   ·   mis à jour le {stamp}")
+    return term.render(f"cprodx@github  ·  maj {NOW.strftime('%d/%m %H:%M')} UTC")
 
 
 def stats_card(data):
-    w, h = 880, 210
+    w, h = 416, 346
     items = [("contributions", data["total"]), ("commits", data["commit_total"]),
              ("jours actifs", data["active_days"]), ("série en cours", f"{data['streak']} j"),
              ("record", f"{data['longest']} j"), ("jour favori", data["best_day"] or "·")]
     cells = []
     for i, (label, value) in enumerate(items):
-        x, y = 34 + (i % 3) * 140, 92 + (i // 3) * 70
+        x, y = 24 + (i % 3) * 130, 88 + (i // 3) * 66
         cells.append(f'<g class="up" style="animation-delay:{0.1 * i:.1f}s">'
                      f'<text class="big" x="{x}" y="{y}">{escape(str(value))}</text>'
                      f'<text class="lab" x="{x}" y="{y + 20}">{label}</text></g>')
     bar, legend, x = [], [], 0.0
-    bx, bw = 490, 356
+    bx, bw, by = 24, w - 48, 236
     for i, l in enumerate(data["langs"]):
         seg = bw * l["pct"] / 100
-        bar.append(f'<rect x="{bx + x:.1f}" y="70" width="{seg:.1f}" height="10" fill="{l["color"]}"/>')
+        bar.append(f'<rect x="{bx + x:.1f}" y="{by}" width="{seg:.1f}" height="10" fill="{l["color"]}"/>')
         x += seg
-        lx, ly = bx + (i % 2) * 180, 112 + (i // 2) * 26
+        lx, ly = bx + (i % 2) * 190, by + 40 + (i // 2) * 24
         legend.append(f'<g class="up" style="animation-delay:{0.3 + 0.08 * i:.2f}s">'
                       f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{l["color"]}"/>'
                       f'<text class="lg" x="{lx + 16}" y="{ly}">{escape(l["name"])}</text>'
-                      f'<text class="pc" x="{lx + 150}" y="{ly}" text-anchor="end">{l["pct"]:.1f} %</text></g>')
+                      f'<text class="pc" x="{lx + 168}" y="{ly}" text-anchor="end">{l["pct"]:.1f} %</text></g>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-<defs><clipPath id="bar"><rect x="{bx}" y="70" width="{bw}" height="10" rx="5"/></clipPath></defs>
+<defs><clipPath id="bar"><rect x="{bx}" y="{by}" width="{bw}" height="10" rx="5"/></clipPath></defs>
 <style>
   text {{ font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }}
   .h {{ font-size: 15px; font-weight: 600; fill: #7FD1F0; }}
@@ -314,16 +307,77 @@ def stats_card(data):
   .lg {{ font-size: 13px; fill: #C9D1D9; }}
   .up {{ opacity: 0; animation: up .6s ease-out forwards; }}
   @keyframes up {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }}
-  .grow {{ transform-origin: {bx}px 75px; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) forwards; transform: scaleX(0); }}
+  .grow {{ transform-origin: {bx}px {by + 5}px; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) forwards; transform: scaleX(0); }}
   @keyframes grow {{ to {{ transform: scaleX(1); }} }}
 </style>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#0D1117" stroke="#30363D"/>
-<line x1="456" y1="30" x2="456" y2="{h - 30}" stroke="#21262D"/>
-<text class="h" x="34" y="42">Les 12 derniers mois</text>
-<text class="h" x="{bx}" y="42">Langages</text>
+<text class="h" x="24" y="40">Les 12 derniers mois</text>
+<line x1="24" y1="182" x2="{w - 24}" y2="182" stroke="#21262D"/>
+<text class="h" x="24" y="{by - 18}">Langages</text>
 {"".join(cells)}
 <g clip-path="url(#bar)"><g class="grow">{"".join(bar)}</g></g>
 {"".join(legend)}
+</svg>
+'''
+
+
+TAG_COLORS = {
+    "Python": "#3776AB", "Optuna": "#2F6EBA", "Hugging Face": "#C9A400", "GGUF": "#484F58",
+    "PHP": "#777BB4", "HTML5": "#E34F26", "CSS3": "#1572B6", "C": "#5C6B7A", "SDL2": "#1A5A8A",
+    "CMake": "#064F8C", "Java": "#ED8B00",
+}
+LANG_COLORS = {"Python": "#3572A5", "C": "#555555", "Java": "#B07219", "PHP": "#4F5D95"}
+
+
+def project_card(p, delay):
+    w, h = 416, 196
+    tags, x = [], 24
+    for t in p["tags"]:
+        tw = 14 + len(t) * 6.6
+        tags.append(f'<rect x="{x:.0f}" y="122" width="{tw:.0f}" height="20" rx="10" fill="{TAG_COLORS.get(t, "#484F58")}" fill-opacity=".22" '
+                    f'stroke="{TAG_COLORS.get(t, "#484F58")}"/><text class="tag" x="{x + tw / 2:.0f}" y="136" text-anchor="middle">{escape(t)}</text>')
+        x += tw + 6
+    lang = p.get("language") or ""
+    if p["public"] and p["pushed"]:
+        foot = (f'<circle cx="30" cy="172" r="5" fill="{LANG_COLORS.get(lang, "#7FD1F0")}"/>'
+                f'<text class="ft" x="41" y="176">{escape(lang)}</text>'
+                f'<text class="ft" x="{w - 24}" y="176" text-anchor="end">{p["commits"]} commits · maj {ago(p["pushed"])}</text>')
+    else:
+        foot = (f'<circle cx="30" cy="172" r="5" fill="{LANG_COLORS.get(lang, "#7FD1F0")}"/>'
+                f'<text class="ft" x="41" y="176">{escape(lang)}</text>'
+                f'<text class="ft" x="{w - 24}" y="176" text-anchor="end">dépôt privé</text>')
+    lines = "".join(f'<text class="ln" x="24" y="{88 + i * 18}">{escape(l)}</text>' for i, l in enumerate(p["lines"][:2]))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
+<defs>
+  <linearGradient id="edge" x1="0" x2="1"><stop offset="0" stop-color="#7FD1F0" stop-opacity="0"/><stop offset=".5" stop-color="#7FD1F0"/><stop offset="1" stop-color="#7FD1F0" stop-opacity="0"/></linearGradient>
+  <clipPath id="r"><rect width="{w}" height="{h}" rx="10"/></clipPath>
+</defs>
+<style>
+  text {{ font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }}
+  .repo {{ font-size: 17px; font-weight: 600; fill: #7FD1F0; }}
+  .ti {{ font-size: 14px; font-weight: 600; fill: #E6EDF3; }}
+  .ln {{ font-size: 12.5px; fill: #8B949E; }}
+  .tag {{ font-size: 11px; fill: #E6EDF3; }}
+  .ft {{ font-size: 12px; fill: #8B949E; }}
+  .in {{ opacity: 0; animation: in .7s ease-out {delay:.2f}s forwards; }}
+  @keyframes in {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }}
+  .sweep {{ animation: sweep 6s ease-in-out {delay + 1:.2f}s infinite; transform: translateX(-200px); }}
+  @keyframes sweep {{ 0% {{ transform: translateX(-200px); }} 50%, 100% {{ transform: translateX({w}px); }} }}
+</style>
+<g clip-path="url(#r)">
+<rect width="{w}" height="{h}" fill="#0D1117"/>
+<rect class="sweep" width="200" height="2" fill="url(#edge)"/>
+</g>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="#30363D"/>
+<g class="in">
+<path transform="translate(24 21)" fill="#8B949E" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/>
+<text class="repo" x="46" y="34">{escape(p["repo"])}</text>
+<text class="ti" x="24" y="62">{escape(p["title"])}</text>
+{lines}
+{"".join(tags)}
+<line x1="24" y1="154" x2="{w - 24}" y2="154" stroke="#21262D"/>
+{foot}
+</g>
 </svg>
 '''
 
@@ -340,9 +394,16 @@ def badge(text_left, text_right):
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     data = collect(fetch())
-    (OUT / "grid.svg").write_text(grid.render(data["total"], data["weeks"]), encoding="utf-8")
+    weeks = data["weeks"][-52:]
+    older, recent = weeks[:26], weeks[26:]
+    count = lambda ws: sum(d["contributionCount"] for w in ws for d in w["contributionDays"])
+    (OUT / "grid-1.svg").write_text(grid.render(older, f"{data['total']} contributions sur 12 mois"), encoding="utf-8")
+    (OUT / "grid-2.svg").write_text(grid.render(recent, f"dont {count(recent)} ces 6 derniers mois"), encoding="utf-8")
     (OUT / "terminal.svg").write_text(terminal(data), encoding="utf-8")
     (OUT / "stats.svg").write_text(stats_card(data), encoding="utf-8")
+    (OUT / "cards").mkdir(exist_ok=True)
+    for i, p in enumerate(data["projects"]):
+        (OUT / "cards" / f"{p['repo']}.svg").write_text(project_card(p, 0.12 * i), encoding="utf-8")
     (OUT / "badges").mkdir(exist_ok=True)
     for p in data["projects"]:
         if p["pushed"]:

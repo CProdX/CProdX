@@ -3,7 +3,7 @@ from datetime import date
 COLORS = ["#161B22", "#123B4A", "#1B6A80", "#2E9CC0", "#7FD1F0"]
 MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
           "juil.", "août", "sept.", "oct.", "nov.", "déc."]
-CELL, GAP, LEFT, TOP = 11, 3, 34, 38
+CELL, GAP, LEFT, TOP = 11, 3, 34, 48
 
 
 def level(count, top):
@@ -12,9 +12,9 @@ def level(count, top):
     return min(4, 1 + int(3 * count / max(top, 1)))
 
 
-def render(total, weeks):
+def render(weeks, title):
     top = max((d["contributionCount"] for w in weeks for d in w["contributionDays"]), default=0)
-    width = LEFT + len(weeks) * (CELL + GAP) + 10
+    width = max(LEFT + len(weeks) * (CELL + GAP) + 10, 416)
     height = TOP + 7 * (CELL + GAP) + 26
     cells, labels, last_month = [], [], None
 
@@ -58,8 +58,8 @@ def render(total, weeks):
   .sweep {{ animation: sweep 7s ease-in-out 2s infinite; }}
   @keyframes sweep {{ from {{ transform: translateX(-120px); }} to {{ transform: translateX({sweep_end}px); }} }}
 </style>
-<rect width="100%" height="100%" rx="8" fill="#0D1117"/>
-<text class="total" x="{LEFT}" y="16">{total} contributions sur les 12 derniers mois</text>
+<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="10" fill="#0D1117" stroke="#30363D"/>
+<text class="total" x="{LEFT}" y="24">{title}</text>
 {"".join(labels)}{days}
 {"".join(cells)}
 <g clip-path="url(#grid)"><rect class="sweep" x="0" y="{TOP}" width="120" height="{7 * (CELL + GAP)}" fill="url(#sweep)"/></g>

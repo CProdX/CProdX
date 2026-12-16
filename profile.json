@@ -6,11 +6,11 @@
   "projects": [
     {
       "repo": "heretic-kaggle",
-      "title": "Qwen3.5-9B passé dans Heretic sur les GPU gratuits de Kaggle",
+      "title": "Qwen3.5-9B passé dans Heretic sur Kaggle",
       "lines": [
-        "Recherche de 80 essais avec Optuna, front de Pareto refus / divergence KL.",
-        "Refus : 100 sur 100 au départ, 2 sur 100 après traitement.",
-        "Quantifié en GGUF Q4_K_M : 5,6 Go, tient sur une carte de 8 Go."
+        "Refus : de 100 sur 100 à 2 sur 100.",
+        "GGUF Q4_K_M de 5,6 Go, tient sur une carte de 8 Go.",
+        "Recherche de 80 essais avec Optuna, front de Pareto refus / divergence KL."
       ],
       "tags": [
         "Python",
@@ -24,8 +24,8 @@
       "repo": "Sorting_Visualizer",
       "title": "Visualisation animée des algorithmes de tri",
       "lines": [
-        "Bulles, sélection, insertion, QuickSort et MergeSort en SDL2.",
-        "Six distributions d'entrée : aléatoire, triée, inversée, pyramide..."
+        "Bulles, sélection, insertion, QuickSort, MergeSort.",
+        "Rendu SDL2, six distributions d'entrée."
       ],
       "tags": [
         "C",
@@ -38,7 +38,7 @@
       "repo": "Systeme_de_Reservation",
       "title": "Réservation de salles, équipements et terrains",
       "lines": [
-        "Disponibilités, annulations et tarification par type de ressource.",
+        "Disponibilités, annulations, tarification par ressource.",
         "Factories, stratégies et repository en mémoire."
       ],
       "tags": [
