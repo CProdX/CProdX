@@ -120,10 +120,11 @@ const C = {
     print(`<span class="a b"># ${esc(p.repo)}</span>\n<span class="b">${esc(p.title)}</span>\n`);
     print(p.lines.map(l => `  ${esc(l)}`).join("\n"));
     print(`\n  ${p.tags.map(t => `<span class="o">[${esc(t)}]</span>`).join(" ")}`);
-    print(`<span class="m">  ${p.commits ? p.commits + " commits · " : ""}mis à jour ${ago(p.pushed)}${p.public ? "" : " · dépôt privé"}</span>`);
+    print(`<span class="m">  ${p.public ? `${p.commits ? p.commits + " commits · " : ""}mis à jour ${ago(p.pushed)}` : "dépôt privé, le code n'est pas en ligne"}</span>`);
   },
   open(arg) {
     const p = find(arg || state.cwd);
+    if (p && !p.public) return print(`<span class="y">${esc(p.repo)} est un dépôt privé.</span> <span class="m">Tout ce qui est publiable est dans</span> ${cmd("cat README.md")}<span class="m">.</span>`);
     const url = p ? `https://github.com/${LOGIN}/${p.repo}` : `https://github.com/${LOGIN}`;
     print(`<span class="m">ouverture de</span> <a href="${url}" target="_blank" rel="noopener">${url}</a>`);
     window.open(url, "_blank", "noopener");
