@@ -1,0 +1,224 @@
+{
+ "name": "Kouakou Collou Christian Didier",
+ "role": "machine learning, IA locale et web",
+ "total": 806,
+ "commit_total": 73,
+ "langs": [
+  {
+   "name": "PHP",
+   "pct": 31.89117572405101,
+   "color": "#4F5D95"
+  },
+  {
+   "name": "Blade",
+   "pct": 22.503785458587522,
+   "color": "#f7523f"
+  },
+  {
+   "name": "Java",
+   "pct": 11.720370581078834,
+   "color": "#b07219"
+  },
+  {
+   "name": "C",
+   "pct": 9.867465186909753,
+   "color": "#555555"
+  },
+  {
+   "name": "HTML",
+   "pct": 8.62362476258829,
+   "color": "#e34c26"
+  },
+  {
+   "name": "JavaScript",
+   "pct": 7.81631554532485,
+   "color": "#f1e05a"
+  }
+ ],
+ "streak": 0,
+ "longest": 5,
+ "best_day": "mardi",
+ "active_days": 47,
+ "projects": [
+  {
+   "repo": "heretic-kaggle",
+   "title": "Ablation directionnelle de Qwen3.5-9B",
+   "lines": [
+    "Optuna, 80 essais sur GPU gratuits, front de Pareto.",
+    "KL de 0,068 face à l'original, GGUF Q4_K_M de 5,6 Go.",
+    "Refus : de 100 sur 100 à 2 sur 100."
+   ],
+   "tags": [
+    "Python",
+    "Optuna",
+    "Hugging Face",
+    "GGUF"
+   ],
+   "lang": "Python",
+   "public": false,
+   "pushed": null,
+   "language": "Python",
+   "stars": 0,
+   "commits": 0
+  },
+  {
+   "repo": "insight-flow-pro",
+   "title": "Prédire la direction de LVMH à 5 jours",
+   "lines": [
+    "Logistique, random forest, gradient boosting.",
+    "Découpage chronologique, backtest vs règle naïve."
+   ],
+   "tags": [
+    "Python",
+    "scikit-learn",
+    "pandas",
+    "Jupyter"
+   ],
+   "lang": "Python",
+   "public": false,
+   "pushed": null,
+   "language": "Python",
+   "stars": 0,
+   "commits": 0
+  },
+  {
+   "repo": "Sorting_Visualizer",
+   "title": "Visualisation animée des algorithmes de tri",
+   "lines": [
+    "Bulles, sélection, insertion, QuickSort, MergeSort.",
+    "Rendu SDL2, six distributions d'entrée."
+   ],
+   "tags": [
+    "C",
+    "SDL2",
+    "CMake"
+   ],
+   "lang": "C",
+   "public": true,
+   "pushed": "2026-04-02T14:55:02Z",
+   "language": "C",
+   "stars": 0,
+   "commits": 7
+  },
+  {
+   "repo": "prodox",
+   "title": "Boîte à outils PDF 100 % locale",
+   "lines": [
+    "35 outils PDF, image et Markdown, rien n'est envoyé.",
+    "OCR Tesseract hors ligne, version web et appli Windows."
+   ],
+   "tags": [
+    "JavaScript",
+    "Rust",
+    "Tesseract"
+   ],
+   "lang": "JavaScript",
+   "public": false,
+   "pushed": null,
+   "language": "JavaScript",
+   "stars": 0,
+   "commits": 0
+  },
+  {
+   "repo": "budget-perso",
+   "title": "Budget 50/30/20 en PWA pour iPhone",
+   "lines": [
+    "Import CSV des banques, catégories apprises à l'usage.",
+    "Plan d'épargne : fonds d'urgence puis objectifs datés."
+   ],
+   "tags": [
+    "React",
+    "TypeScript",
+    "PWA"
+   ],
+   "lang": "TypeScript",
+   "card": false,
+   "public": false,
+   "pushed": null,
+   "language": "TypeScript",
+   "stars": 0,
+   "commits": 0
+  },
+  {
+   "repo": "Developement-Web-TP-Fil-Rouge",
+   "title": "Application de ticketing",
+   "lines": [
+    "Laravel, CRUD des tickets et API REST.",
+    "Intégration HTML5 et CSS3 responsive, workflow Git."
+   ],
+   "tags": [
+    "PHP",
+    "Laravel",
+    "HTML5",
+    "CSS3"
+   ],
+   "lang": "PHP",
+   "card": false,
+   "public": true,
+   "pushed": "2026-12-16T02:41:18Z",
+   "language": "PHP",
+   "stars": 0,
+   "commits": 26
+  },
+  {
+   "repo": "Systeme_de_Reservation",
+   "title": "Réservation de salles, équipements et terrains",
+   "lines": [
+    "Disponibilités, annulations, tarification par ressource.",
+    "Factories, stratégies et repository en mémoire."
+   ],
+   "tags": [
+    "Java"
+   ],
+   "card": false,
+   "lang": "Java",
+   "public": true,
+   "pushed": "2026-04-02T09:23:07Z",
+   "language": "Java",
+   "stars": 0,
+   "commits": 31
+  }
+ ],
+ "commits": [
+  {
+   "repo": "Developement-Web-TP-Fil-Rouge",
+   "msg": "README Laravel : retire la section sur les agents IA",
+   "date": "2026-12-16T02:41:15Z"
+  },
+  {
+   "repo": "Developement-Web-TP-Fil-Rouge",
+   "msg": "Fix formatting in README.md headings",
+   "date": "2026-12-08T23:20:18Z"
+  },
+  {
+   "repo": "Developement-Web-TP-Fil-Rouge",
+   "msg": "Étape 7/8: API REST tickets intégrée, flux création unifié, tickets r…",
+   "date": "2026-04-07T21:41:07Z"
+  },
+  {
+   "repo": "Developement-Web-TP-Fil-Rouge",
+   "msg": "Amélioration",
+   "date": "2026-04-05T02:45:45Z"
+  },
+  {
+   "repo": "Developement-Web-TP-Fil-Rouge",
+   "msg": "Etape 6: Laravel + BDD CRUD tickets, temps passe, calculs auto",
+   "date": "2026-04-05T02:34:05Z"
+  },
+  {
+   "repo": "Sorting_Visualizer",
+   "msg": "Version ameliorée +",
+   "date": "2026-04-02T14:54:49Z"
+  },
+  {
+   "repo": "Sorting_Visualizer",
+   "msg": "Version ameliorée",
+   "date": "2026-04-02T14:48:53Z"
+  },
+  {
+   "repo": "Sorting_Visualizer",
+   "msg": "Modification de l'affichage et ajout des tris simultanés",
+   "date": "2026-04-02T11:19:54Z"
+  }
+ ]
+}

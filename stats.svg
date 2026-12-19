@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="346" viewBox="0 0 408 346">
+<defs><clipPath id="bar"><rect x="24" y="236" width="360" height="10" rx="5"/></clipPath></defs>
+<style>
+  text { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+  .h { font-size: 15px; font-weight: 600; fill: #7FD1F0; }
+  .big { font-size: 26px; font-weight: 700; fill: #E6EDF3; }
+  .lab, .pc { font-size: 12px; fill: #8B949E; }
+  .lg { font-size: 13px; fill: #C9D1D9; }
+  .up { opacity: 0; animation: up .6s ease-out forwards; }
+  @keyframes up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .grow { transform-origin: 24px 241px; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) forwards; transform: scaleX(0); }
+  @keyframes grow { to { transform: scaleX(1); } }
+</style>
+<rect x="0.5" y="0.5" width="407" height="345" rx="10" fill="#0D1117" stroke="#30363D"/>
+<text class="h" x="24" y="40">Les 12 derniers mois</text>
+<line x1="24" y1="182" x2="384" y2="182" stroke="#21262D"/>
+<text class="h" x="24" y="218">Langages</text>
+<g class="up" style="animation-delay:0.0s"><text class="big" x="24" y="88">806</text><text class="lab" x="24" y="108">contributions</text></g><g class="up" style="animation-delay:0.1s"><text class="big" x="154" y="88">73</text><text class="lab" x="154" y="108">commits</text></g><g class="up" style="animation-delay:0.2s"><text class="big" x="284" y="88">47</text><text class="lab" x="284" y="108">jours actifs</text></g><g class="up" style="animation-delay:0.3s"><text class="big" x="24" y="154">0 j</text><text class="lab" x="24" y="174">série en cours</text></g><g class="up" style="animation-delay:0.4s"><text class="big" x="154" y="154">5 j</text><text class="lab" x="154" y="174">record</text></g><g class="up" style="animation-delay:0.5s"><text class="big" x="284" y="154">mardi</text><text class="lab" x="284" y="174">jour favori</text></g>
+<g clip-path="url(#bar)"><g class="grow"><rect x="24.0" y="236" width="114.8" height="10" fill="#4F5D95"/><rect x="138.8" y="236" width="81.0" height="10" fill="#f7523f"/><rect x="219.8" y="236" width="42.2" height="10" fill="#b07219"/><rect x="262.0" y="236" width="35.5" height="10" fill="#555555"/><rect x="297.5" y="236" width="31.0" height="10" fill="#e34c26"/><rect x="328.6" y="236" width="28.1" height="10" fill="#f1e05a"/></g></g>
+<g class="up" style="animation-delay:0.30s"><circle cx="29" cy="272" r="5" fill="#4F5D95"/><text class="lg" x="40" y="276">PHP</text><text class="pc" x="192" y="276" text-anchor="end">31.9 %</text></g><g class="up" style="animation-delay:0.38s"><circle cx="215" cy="272" r="5" fill="#f7523f"/><text class="lg" x="226" y="276">Blade</text><text class="pc" x="378" y="276" text-anchor="end">22.5 %</text></g><g class="up" style="animation-delay:0.46s"><circle cx="29" cy="296" r="5" fill="#b07219"/><text class="lg" x="40" y="300">Java</text><text class="pc" x="192" y="300" text-anchor="end">11.7 %</text></g><g class="up" style="animation-delay:0.54s"><circle cx="215" cy="296" r="5" fill="#555555"/><text class="lg" x="226" y="300">C</text><text class="pc" x="378" y="300" text-anchor="end">9.9 %</text></g><g class="up" style="animation-delay:0.62s"><circle cx="29" cy="320" r="5" fill="#e34c26"/><text class="lg" x="40" y="324">HTML</text><text class="pc" x="192" y="324" text-anchor="end">8.6 %</text></g><g class="up" style="animation-delay:0.70s"><circle cx="215" cy="320" r="5" fill="#f1e05a"/><text class="lg" x="226" y="324">JavaScript</text><text class="pc" x="378" y="324" text-anchor="end">7.8 %</text></g>
+</svg>
