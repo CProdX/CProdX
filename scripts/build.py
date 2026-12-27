@@ -37,6 +37,7 @@ query($login: String!) {
 """
 
 NOISE = {"Makefile", "CMake", "Batchfile", "Dockerfile", "Procfile"}
+ALIASES = {"Jupyter Notebook": "Python"}
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 
@@ -113,18 +114,19 @@ def collect(user):
                     commits.append({"repo": p["repo"], "msg": c["messageHeadline"], "date": c["committedDate"]})
     commits.sort(key=lambda c: c["date"], reverse=True)
 
-    sizes, colors = {}, {}
-    for r in user["repositories"]["nodes"]:
-        if r["isFork"]:
-            continue
-        for e in r["languages"]["edges"]:
-            name = e["node"]["name"]
-            if name not in NOISE:
-                sizes[name] = sizes.get(name, 0) + e["size"]
-                colors[name] = e["node"]["color"] or "#8B949E"
-    total_size = sum(sizes.values()) or 1
-    langs = [{"name": n, "pct": 100 * v / total_size, "color": colors[n]}
-             for n, v in sorted(sizes.items(), key=lambda kv: -kv[1])[:6]]
+    # Chaque projet affiché pèse autant, sinon les gros dépôts web écrasent les autres.
+    shares, colors = {}, {"Python": LANG_COLORS["Python"]}
+    for p in PROFILE["projects"]:
+        edges = [e for e in (repos.get(p["repo"]) or {}).get("languages", {}).get("edges", [])
+                 if e["node"]["name"] not in NOISE]
+        size = sum(e["size"] for e in edges)
+        for e in edges:
+            name = ALIASES.get(e["node"]["name"], e["node"]["name"])
+            shares[name] = shares.get(name, 0) + e["size"] / size
+            colors.setdefault(name, e["node"]["color"] or "#8B949E")
+    total_share = sum(shares.values()) or 1
+    langs = [{"name": n, "pct": 100 * v / total_share, "color": colors[n]}
+             for n, v in sorted(shares.items(), key=lambda kv: -kv[1])[:6]]
 
     return {
         "name": PROFILE["name"],
@@ -309,7 +311,7 @@ def stats_card(data):
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#0D1117" stroke="#30363D"/>
 <text class="h" x="24" y="40">Les 12 derniers mois</text>
 <line x1="24" y1="182" x2="{w - 24}" y2="182" stroke="#21262D"/>
-<text class="h" x="24" y="{by - 18}">Langages</text>
+<text class="h" x="24" y="{by - 18}">Langages des projets affichés</text>
 {"".join(cells)}
 <g clip-path="url(#bar)"><g class="grow">{"".join(bar)}</g></g>
 {"".join(legend)}
