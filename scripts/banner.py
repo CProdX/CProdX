@@ -1,5 +1,7 @@
+import hashlib
 import json
 import random
+import re
 import sys
 from pathlib import Path
 from statistics import NormalDist
@@ -110,5 +112,12 @@ def render():
 
 if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(render(), encoding="utf-8")
+    svg = render()
+    OUT.write_text(svg, encoding="utf-8")
+    if len(sys.argv) == 1:
+        # Une adresse différente par version évite que les navigateurs gardent l'ancienne image.
+        version = hashlib.sha256(svg.encode()).hexdigest()[:8]
+        readme = ROOT / "README.md"
+        text = readme.read_text(encoding="utf-8")
+        readme.write_text(re.sub(r"assets/banner\.svg(\?v=\w+)?", f"assets/banner.svg?v={version}", text), encoding="utf-8")
     print(OUT)

@@ -1,4 +1,4 @@
-<a href="https://cprodx.github.io/CProdX/"><img src="assets/banner.svg" width="100%" alt="Kouakou Collou Christian Didier, CProdX : machine learning, data science et finance"/></a>
+<a href="https://cprodx.github.io/CProdX/"><img src="assets/banner.svg?v=a1a03f8d" width="100%" alt="Kouakou Collou Christian Didier, CProdX : machine learning, data science et finance"/></a>
 
 <p align="center">
   <a href="https://cprodx.github.io/CProdX/"><img src="https://img.shields.io/badge/terminal-interactif-7FD1F0?style=for-the-badge&labelColor=0D1117&logo=gnubash&logoColor=7FD1F0" alt="Terminal interactif"/></a>
