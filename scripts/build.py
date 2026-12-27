@@ -37,7 +37,6 @@ query($login: String!) {
 """
 
 NOISE = {"Makefile", "CMake", "Batchfile", "Dockerfile", "Procfile"}
-ALIASES = {"Jupyter Notebook": "Python"}
 DAYS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 
@@ -115,18 +114,18 @@ def collect(user):
     commits.sort(key=lambda c: c["date"], reverse=True)
 
     # Chaque projet affiché pèse autant, sinon les gros dépôts web écrasent les autres.
-    shares, colors = {}, {"Python": LANG_COLORS["Python"]}
+    shares, colors = {}, {}
     for p in PROFILE["projects"]:
         edges = [e for e in (repos.get(p["repo"]) or {}).get("languages", {}).get("edges", [])
                  if e["node"]["name"] not in NOISE]
         size = sum(e["size"] for e in edges)
         for e in edges:
-            name = ALIASES.get(e["node"]["name"], e["node"]["name"])
+            name = e["node"]["name"]
             shares[name] = shares.get(name, 0) + e["size"] / size
-            colors.setdefault(name, e["node"]["color"] or "#8B949E")
+            colors[name] = e["node"]["color"] or "#8B949E"
     total_share = sum(shares.values()) or 1
     langs = [{"name": n, "pct": 100 * v / total_share, "color": colors[n]}
-             for n, v in sorted(shares.items(), key=lambda kv: -kv[1])[:6]]
+             for n, v in sorted(shares.items(), key=lambda kv: -kv[1])[:8]]
 
     return {
         "name": PROFILE["name"],
@@ -290,7 +289,7 @@ def stats_card(data):
         seg = bw * l["pct"] / 100
         bar.append(f'<rect x="{bx + x:.1f}" y="{by}" width="{seg:.1f}" height="10" fill="{l["color"]}"/>')
         x += seg
-        lx, ly = bx + (i % 2) * 186, by + 40 + (i // 2) * 24
+        lx, ly = bx + (i % 2) * 186, by + 36 + (i // 2) * 20
         legend.append(f'<g class="up" style="animation-delay:{0.3 + 0.08 * i:.2f}s">'
                       f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{l["color"]}"/>'
                       f'<text class="lg" x="{lx + 16}" y="{ly}">{escape(l["name"])}</text>'
