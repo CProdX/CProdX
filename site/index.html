@@ -104,7 +104,8 @@ const C = {
       print(`<span class="d">src/</span>  README.md  <span class="p">open*</span>`);
       return;
     }
-    const ps = [...projects()].sort((a, b) => (b.pushed || "").localeCompare(a.pushed || ""));
+    const [first, ...rest] = projects();
+    const ps = first ? [first, ...rest.sort((a, b) => (b.pushed || "").localeCompare(a.pushed || ""))] : [];
     print(ps.map(p => `${cmd("cd " + p.repo, pad(p.repo + "/", 34))}<span class="m">${pad(p.language || "·", 12)}</span><span class="${p.pushed ? "y" : "m"}">${ago(p.pushed)}</span>${p.stars ? `  <span class="y">★ ${p.stars}</span>` : ""}`).join("\n"));
   },
   cd(arg) {

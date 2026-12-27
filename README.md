@@ -14,10 +14,10 @@
 
 <!-- projets:debut -->
 <p align="center">
-  <a href="https://cprodx.github.io/CProdX/#heretic-kaggle"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/heretic-kaggle.svg" alt="heretic-kaggle : Ablation directionnelle de Qwen3.5-9B"/></a> <a href="https://cprodx.github.io/CProdX/#insight-flow-pro"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/insight-flow-pro.svg" alt="insight-flow-pro : Prédire la direction de LVMH à 5 jours"/></a>
+  <a href="https://cprodx.github.io/CProdX/#credit-risk-lab"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/credit-risk-lab.svg" alt="credit-risk-lab : Risque de crédit sur prêts immobiliers"/></a> <a href="https://cprodx.github.io/CProdX/#heretic-kaggle"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/heretic-kaggle.svg" alt="heretic-kaggle : Ablation directionnelle de Qwen3.5-9B"/></a>
 </p>
 <p align="center">
-  <a href="https://github.com/CProdX/Sorting_Visualizer"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Sorting_Visualizer.svg" alt="Sorting_Visualizer : Visualisation animée des algorithmes de tri"/></a> <a href="https://cprodx.github.io/CProdX/#prodox"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/prodox.svg" alt="prodox : Boîte à outils PDF 100 % locale"/></a>
+  <a href="https://cprodx.github.io/CProdX/#insight-flow-pro"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/insight-flow-pro.svg" alt="insight-flow-pro : Prédire la direction de LVMH à 5 jours"/></a> <a href="https://github.com/CProdX/Sorting_Visualizer"><img src="https://raw.githubusercontent.com/CProdX/CProdX/output/cards/Sorting_Visualizer.svg" alt="Sorting_Visualizer : Visualisation animée des algorithmes de tri"/></a>
 </p>
 <!-- projets:fin -->
 

@@ -5,6 +5,20 @@
   "site": "https://cprodx.github.io/CProdX/",
   "projects": [
     {
+      "repo": "credit-risk-lab",
+      "title": "Risque de crédit sur prêts immobiliers",
+      "lines": [
+        "En cours : PD, LGD, EAD et perte attendue par prêt.",
+        "Données publiques Freddie Mac, tests avec pytest."
+      ],
+      "tags": [
+        "Python",
+        "pandas",
+        "pytest"
+      ],
+      "lang": "Python"
+    },
+    {
       "repo": "heretic-kaggle",
       "title": "Ablation directionnelle de Qwen3.5-9B",
       "lines": [
@@ -48,20 +62,6 @@
         "CMake"
       ],
       "lang": "C"
-    },
-    {
-      "repo": "prodox",
-      "title": "Boîte à outils PDF 100 % locale",
-      "lines": [
-        "35 outils PDF, image et Markdown, rien n'est envoyé.",
-        "OCR Tesseract hors ligne, version web et appli Windows."
-      ],
-      "tags": [
-        "JavaScript",
-        "Rust",
-        "Tesseract"
-      ],
-      "lang": "JavaScript"
     },
     {
       "repo": "budget-perso",

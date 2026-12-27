@@ -248,11 +248,11 @@ def terminal(data):
     term = Terminal()
     ls_rows = [[("d", f"{cut(p['repo'], 25) + '/':<27}"),
                 ("y" if p["pushed"] else "m", ago(p["pushed"]) if p["pushed"] else "privé")]
-               for p in sorted(data["projects"], key=lambda p: p["pushed"] or "", reverse=True)]
+               for p in data["projects"][:1] + sorted(data["projects"][1:], key=lambda p: p["pushed"] or "", reverse=True)]
     term.scene([
         ("cmd", "whoami"),
         ("out", [[("a", PROFILE["name"])], [("m", PROFILE["role"])]]),
-        ("cmd", "ls -t ~/projets"),
+        ("cmd", "ls ~/projets"),
         ("out", ls_rows),
     ])
     term.scene([
@@ -320,7 +320,7 @@ def stats_card(data):
 TAG_COLORS = {
     "Python": "#3776AB", "Optuna": "#2F6EBA", "Hugging Face": "#C9A400", "GGUF": "#484F58",
     "PHP": "#777BB4", "HTML5": "#E34F26", "CSS3": "#1572B6", "C": "#5C6B7A", "SDL2": "#1A5A8A",
-    "CMake": "#064F8C", "Java": "#ED8B00", "scikit-learn": "#F7931E", "pandas": "#6A5ACD",
+    "CMake": "#064F8C", "Java": "#ED8B00", "scikit-learn": "#F7931E", "pandas": "#6A5ACD", "pytest": "#0A9EDC",
     "Jupyter": "#F37626", "JavaScript": "#D4B830", "Rust": "#CE422B", "Tesseract": "#3D7EBB",
     "React": "#61DAFB", "TypeScript": "#3178C6", "PWA": "#7A3FE0", "Laravel": "#FF2D20",
 }
