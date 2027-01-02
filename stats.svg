@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="346" viewBox="0 0 408 346">
+<defs><clipPath id="bar"><rect x="24" y="236" width="360" height="10" rx="5"/></clipPath></defs>
+<style>
+  text { font-family: "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; }
+  .h { font-size: 15px; font-weight: 600; fill: #7FD1F0; }
+  .big { font-size: 26px; font-weight: 700; fill: #E6EDF3; }
+  .lab, .pc { font-size: 12px; fill: #8B949E; }
+  .lg { font-size: 13px; fill: #C9D1D9; }
+  .up { opacity: 0; animation: up .6s ease-out forwards; }
+  @keyframes up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .grow { transform-origin: 24px 241px; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) forwards; transform: scaleX(0); }
+  @keyframes grow { to { transform: scaleX(1); } }
+</style>
+<rect x="0.5" y="0.5" width="407" height="345" rx="10" fill="#0D1117" stroke="#30363D"/>
+<text class="h" x="24" y="40">Les 12 derniers mois</text>
+<line x1="24" y1="182" x2="384" y2="182" stroke="#21262D"/>
+<text class="h" x="24" y="218">Langages des projets affichés</text>
+<g class="up" style="animation-delay:0.0s"><text class="big" x="24" y="88">1007</text><text class="lab" x="24" y="108">contributions</text></g><g class="up" style="animation-delay:0.1s"><text class="big" x="154" y="88">85</text><text class="lab" x="154" y="108">commits</text></g><g class="up" style="animation-delay:0.2s"><text class="big" x="284" y="88">55</text><text class="lab" x="284" y="108">jours actifs</text></g><g class="up" style="animation-delay:0.3s"><text class="big" x="24" y="154">2 j</text><text class="lab" x="24" y="174">série en cours</text></g><g class="up" style="animation-delay:0.4s"><text class="big" x="154" y="154">5 j</text><text class="lab" x="154" y="174">record</text></g><g class="up" style="animation-delay:0.5s"><text class="big" x="284" y="154">mardi</text><text class="lab" x="284" y="174">jour favori</text></g>
+<g clip-path="url(#bar)"><g class="grow"><rect x="24.0" y="236" width="64.6" height="10" fill="#DA5B0B"/><rect x="88.6" y="236" width="60.0" height="10" fill="#b07219"/><rect x="148.6" y="236" width="59.9" height="10" fill="#555555"/><rect x="208.6" y="236" width="52.7" height="10" fill="#3178c6"/><rect x="261.3" y="236" width="38.7" height="10" fill="#e34c26"/><rect x="299.9" y="236" width="25.8" height="10" fill="#4F5D95"/><rect x="325.8" y="236" width="22.7" height="10" fill="#3572A5"/><rect x="348.5" y="236" width="18.2" height="10" fill="#f7523f"/></g></g>
+<g class="up" style="animation-delay:0.30s"><circle cx="29" cy="268" r="5" fill="#DA5B0B"/><text class="lg" x="40" y="272">Jupyter Notebook</text><text class="pc" x="192" y="272" text-anchor="end">18.0 %</text></g><g class="up" style="animation-delay:0.38s"><circle cx="215" cy="268" r="5" fill="#b07219"/><text class="lg" x="226" y="272">Java</text><text class="pc" x="378" y="272" text-anchor="end">16.7 %</text></g><g class="up" style="animation-delay:0.46s"><circle cx="29" cy="288" r="5" fill="#555555"/><text class="lg" x="40" y="292">C</text><text class="pc" x="192" y="292" text-anchor="end">16.6 %</text></g><g class="up" style="animation-delay:0.54s"><circle cx="215" cy="288" r="5" fill="#3178c6"/><text class="lg" x="226" y="292">TypeScript</text><text class="pc" x="378" y="292" text-anchor="end">14.6 %</text></g><g class="up" style="animation-delay:0.62s"><circle cx="29" cy="308" r="5" fill="#e34c26"/><text class="lg" x="40" y="312">HTML</text><text class="pc" x="192" y="312" text-anchor="end">10.7 %</text></g><g class="up" style="animation-delay:0.70s"><circle cx="215" cy="308" r="5" fill="#4F5D95"/><text class="lg" x="226" y="312">PHP</text><text class="pc" x="378" y="312" text-anchor="end">7.2 %</text></g><g class="up" style="animation-delay:0.78s"><circle cx="29" cy="328" r="5" fill="#3572A5"/><text class="lg" x="40" y="332">Python</text><text class="pc" x="192" y="332" text-anchor="end">6.3 %</text></g><g class="up" style="animation-delay:0.86s"><circle cx="215" cy="328" r="5" fill="#f7523f"/><text class="lg" x="226" y="332">Blade</text><text class="pc" x="378" y="332" text-anchor="end">5.1 %</text></g>
+</svg>
